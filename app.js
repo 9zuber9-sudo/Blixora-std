@@ -20,7 +20,7 @@ const dialog=$('dialog'), select=$('select')
 for(const t of ['A custom project',...plans.map(([name,p])=>name+' — ₹'+p+'/month'),...services.map(s=>s[0])]) select.add(new Option(t,t))
 all('[data-start]').forEach(b=>b.onclick=()=>{select.selectedIndex=Number(b.dataset.start);dialog.showModal()})
 $('.close').onclick=()=>dialog.close()
-$('form').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/919310841338?text='+encodeURIComponent('Hi Blixora Studio! I’d like to discuss '+select.value+'. '+$('textarea').value.trim()),'_blank','noopener')}
+$('form').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/919717043692?text='+encodeURIComponent('Hi Blixora Studio! I’d like to discuss '+select.value+'. '+$('textarea').value.trim()),'_blank','noopener')}
 const menu=$('#menu'),nav=$('nav')
 menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&nav.classList.contains('open'))menu.click()})
