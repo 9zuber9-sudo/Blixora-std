@@ -37,3 +37,32 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],{duration:580,easing:'ease-out'});io.unobserve(target)}}))
  all('.part h2,.grid a,#plans article,.process article,#team').forEach(el=>io.observe(el))
 }
+
+// Compact plan comparison on small screens. Desktop keeps all three columns.
+const choices=document.createElement('div')
+choices.className='plan-switch'
+choices.setAttribute('role','group')
+choices.setAttribute('aria-label','View monthly plan')
+$('#plans').before(choices)
+const cards=all('#plans article')
+plans.forEach(([name],i)=>{
+ const button=document.createElement('button')
+ button.textContent=name
+ button.onclick=()=>cards.forEach((card,j)=>{
+   card.classList.toggle('chosen',i===j)
+   choices.children[j].setAttribute('aria-pressed',String(i===j))
+ })
+ choices.append(button)
+})
+choices.firstChild.click()
+all('#team>div').slice(5).forEach(person=>{
+ const initial=document.createElement('div')
+ initial.className='initial'
+ initial.hidden=true
+ initial.setAttribute('aria-hidden','true')
+ initial.textContent=person.querySelector('h3').textContent[0]
+ person.prepend(initial)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape' && nav.classList.contains('open')){menu.click();menu.focus()}
+})

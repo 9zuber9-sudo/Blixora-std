@@ -4,3 +4,78 @@
 @media(max-width:950px){.wrap{width:91%}.hero .label{font-size:11px;letter-spacing:1px}.pill{padding-inline:20px}#plans{gap:12px}.split{grid-template-columns:42% auto}.bar{height:72px}}
 @media(max-width:800px){.wrap{width:89%}nav{display:none;position:absolute;top:100%;left:0;width:100%;background:#faf9f6;flex-direction:column;padding:30px;border-bottom:1px solid #ccc}nav.open{display:flex}.brand{font-size:25px}.brand svg{width:33px}.black{margin-left:auto;min-height:40px;font-size:14px}#menu{display:grid;gap:5px;margin-left:18px;padding:10px 0}i{width:24px;height:2px;background:#111}.hero,.split,.grid,.process,#plans{grid-template-columns:1fr}.hero{padding:46px 0;gap:36px}.visual{width:min(85%,430px);margin:auto}.spin{right:-7%;width:40px;height:40px}h1{font-size:min(24vw,148px);margin-block:.28em}.copy p{font-size:18px}.actions{margin-top:24px;gap:10px}.actions .pill{min-height:48px;padding-inline:5vw;font-size:15px}.band a{height:64px}.band a:before{margin:0 24px;width:22px;height:22px}#team{grid-template-columns:repeat(2,1fr)}#plans article{padding:28px}.bottom{flex-direction:column;align-items:start}.cover b{font-size:12vw}.label:before{width:23px}.hero .label{letter-spacing:.7px;font-size:clamp(9px,2.7vw,12px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.plan-switch{display:none}
+@media(max-width:800px){
+ html{scroll-padding-top:67px}
+ .bar{height:64px}
+ .wrap{width:min(90%,590px)}
+ #menu{display:flex;flex-direction:column;justify-content:center;align-items:center;width:44px;height:44px;margin:0 -8px 0 6px;gap:6px}
+ #menu i{transition:transform .25s;width:22px}
+ #menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
+ #menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+ nav.open{gap:0;padding:8px 5% 20px;max-height:calc(100dvh - 64px);overflow:auto;box-shadow:0 22px 22px #1111}
+ nav a{width:100%;padding:14px 0;font-size:22px;letter-spacing:-.7px;border-top:1px solid #0002}
+ nav a.active{color:#c0390a}
+ nav a.active:after{display:none}
+ .brand{font-size:24px;gap:5px}
+ .black{min-height:42px;padding:0 18px}
+ .hero{display:flex;flex-direction:column;justify-content:center;text-align:center;gap:0;min-height:0;padding:clamp(24px,4svh,42px) 0 30px}
+ .copy{display:contents}
+ .hero .label{font-size:clamp(10px,2.85vw,13px);letter-spacing:.095em;gap:9px;justify-content:center}
+ .hero .label:after{content:'';width:18px;height:2px;background:var(--orange)}
+ .hero .label:before{width:18px;height:2px}
+ h1{font-size:clamp(72px,min(25vw,12svh),116px);line-height:.86;margin:18px 0 0;letter-spacing:-.071em}
+ .visual{width:clamp(190px,min(72vw,34svh),330px);margin:20px auto 24px}
+ .float{width:100%;animation-name:drift;aspect-ratio:1131/1055}
+ @keyframes drift{50%{transform:translateY(-6px) rotate(4deg)}}
+ .shadow{bottom:-7%}
+ .spin{width:44px;height:44px;right:-9%;bottom:1%;background:#faf9f6}
+ .copy p{order:3;font-size:clamp(16px,4.35vw,19px);max-width:23em;line-height:1.42;text-wrap:balance}
+ .actions{order:4;width:min(100%,410px);margin-top:20px;gap:10px}
+ .actions .pill{padding:0 4px;flex:1;min-height:50px;font-size:clamp(14px,4vw,17px)}
+ .band a{height:56px;font-size:19px}
+ .band a:before{margin:0 18px}
+ .part{padding-block:54px}
+ .part .label{margin-bottom:18px;font-size:12px}
+ h2{font-size:clamp(37px,11.7vw,64px);margin-bottom:26px}
+ summary{font-size:clamp(18px,5.25vw,26px);padding:15px 0;gap:10px}
+ details p,.split p{font-size:16px;line-height:1.55;padding-right:0}
+ .grid{gap:28px}
+ .cover{aspect-ratio:1.8}
+ .cover b{font-size:min(12vw,78px)}
+ .caption{font-size:20px;margin-top:8px;min-height:40px}
+ .split p{margin-bottom:10px}
+ #team{gap:20px 12px;margin-bottom:36px}
+ #team h3{font-size:21px;margin-bottom:4px}
+ .portrait{margin-bottom:10px}
+ .initial{display:grid;place-items:center;aspect-ratio:121/141;background:#222;color:#ff6330;font-size:min(20vw,108px);font-weight:bold;border-radius:10px;margin-bottom:10px}
+ #team>div:nth-child(7) .initial{background:#ff602e;color:#111}
+ #team>div:nth-child(8) .initial{background:#e9e6de;color:#151515}
+ .process article{padding-top:14px}
+ .plan-switch{display:flex;gap:2px;background:#deddd8;border-radius:30px;padding:4px;margin-bottom:14px}
+ .plan-switch button{flex:1;font-weight:600;letter-spacing:-.3px;font-size:clamp(13px,3.6vw,16px);min-height:44px;border-radius:30px}
+ .plan-switch button[aria-pressed=true]{background:#161616;color:white}
+ #plans article:not(.chosen){display:none}
+ #plans article{padding:24px}
+ #plans strong{font-size:40px;margin:6px 0 16px}
+ #plans li{margin-bottom:12px}
+ #plans ul{padding:18px 0 12px}
+ .bottom{margin-top:30px;gap:0;padding-top:15px}
+ .bottom a{padding:14px 0}
+ dialog{box-sizing:border-box;width:min(94vw,440px);padding:30px 20px 24px;max-height:90dvh}
+ dialog h3{padding-right:34px}
+ .close{height:44px;width:44px;top:14px;right:12px}
+ form .pill{width:100%;padding:0 6px}
+ select,textarea{min-width:0;max-width:100%;font-size:16px}
+}
+@media(max-width:355px){.hero .label{letter-spacing:.04em}.brand{font-size:22px}.hero .label:after,.hero .label:before{width:10px}.black{padding-inline:14px}.plan-switch button{font-size:12px}}
+@media(max-width:800px){
+ main{overflow-x:clip}
+ #plans,.plan-switch{overflow-anchor:none}
+ .plan-switch button{transition:background-color .18s,color .18s}
+}
+@media(max-width:355px){
+ .visual{width:min(63vw,32svh);margin:16px auto 18px}
+ .spin{right:-16%}
+}
