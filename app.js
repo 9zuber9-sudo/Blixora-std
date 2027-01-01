@@ -9,8 +9,6 @@ const services=[
 $('#offer').innerHTML=services.map(([title,desc],i)=>'<details id="service'+i+'" name="service"><summary>'+title+'</summary><p>'+desc+'</p></details>').join('')
 $('#ticker').innerHTML=services.map(([title],i)=>'<a href="#service'+i+'">'+title+'</a>').join('').repeat(2)
 all('#ticker a').forEach(a=>a.onclick=()=>$(a.hash).open=true)
-$('#projects').innerHTML=[['Campus Care','Portfolio/campuscare/','Campus Care'],['Portfolio','Portfolio/','Portfolio'],['Skill Gap','Skill-Gap-Learning-Roadmap-Platform/','Skill Gap'],['Jinwoo System','the-jinwoo-system/','JINWOO']].map(([title,path,type])=>'<a target="_blank" rel="noopener" href="https://kapildantil.github.io/'+path+'"><div class="cover" aria-hidden="true"><b>'+type+'</b></div><div class="caption">'+title+'<u>View live</u></div></a>').join('')
-$('#team').innerHTML=['Tanishq|Admin & SEO Manager','Kapil|Web Developer','Jiten|Video Editor','Aasif|Team Director','Urmi|Script Writer','Prisha|Video Editor','Jatin|Project Manager','Zuber|Web Developer'].map((entry,i)=>{const [name,role]=entry.split('|');return '<div>'+(i<5?'<div class="portrait" style="background-position:'+((40+141*i)/647*100)+'% 31.7%"></div>':'')+'<h3>'+name+'</h3><small>'+role+'</small></div>'}).join('')
 const plans=[
 ['Essential','4,500','2–3 social posts per week','Basic website maintenance and updates','Monthly performance report','Email support'],
 ['Professional','17,000','Daily social media posting','Website maintenance and SEO','One video production per month','Monthly strategy consultation','Priority email and phone support'],
@@ -35,7 +33,7 @@ art.onpointermove=e=>{if(start!==null){angle+=(e.clientX-start)*.55;start=e.clie
 art.onlostpointercapture=()=>{start=null;art.style.transition=''}
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const io=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.animate([{opacity:0,transform:'translateY(25px)'},{opacity:1,transform:'none'}],{duration:580,easing:'ease-out'});io.unobserve(target)}}))
- all('.part h2,.grid a,#plans article,.process article,#team').forEach(el=>io.observe(el))
+ all('.part h2,#plans article,.process article,#team').forEach(el=>io.observe(el))
 }
 
 // Compact plan comparison on small screens. Desktop keeps all three columns.
@@ -55,14 +53,6 @@ plans.forEach(([name],i)=>{
  choices.append(button)
 })
 choices.firstChild.click()
-all('#team>div').slice(5).forEach(person=>{
- const initial=document.createElement('div')
- initial.className='initial'
- initial.hidden=true
- initial.setAttribute('aria-hidden','true')
- initial.textContent=person.querySelector('h3').textContent[0]
- person.prepend(initial)
-})
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape' && nav.classList.contains('open')){menu.click();menu.focus()}
 })
